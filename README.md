@@ -10,6 +10,8 @@
 - 線段樹與區間查詢
 - 分治法
 
+每個分類都有獨立教學頁面：`sorting.html`、`dp.html`、`graph.html`、`segment-tree.html`、`divide.html`。
+
 ## 本次優化
 
 - 使用語意化 HTML、跳過導覽連結與 `aria` 狀態，改善鍵盤及螢幕閱讀器操作。
@@ -20,3 +22,4 @@
 ## 本機預覽
 
 直接用瀏覽器開啟 `index.html` 即可預覽；網站不需要建置工具或第三方套件。
+
