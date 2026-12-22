@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="整理競程常用 C++ 演算法、資料結構與解題方向的學習筆記。">
+  <title>CP Algorithm Library | C++ 演算法學習庫</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要內容</a>
+
+  <header class="topbar">
+    <a class="brand" href="#introduction" aria-label="CP Algorithm Library 首頁">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span>CP Algorithm Library</span>
+    </a>
+    <p class="topbar-subtitle">C++ 演算法與競程筆記</p>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="文件導覽">
+      <div class="sidebar-heading">
+        <p class="eyebrow">DOCUMENTATION</p>
+        <h2>學習導覽</h2>
+      </div>
+
+      <label class="search-label" for="section-search">搜尋分類</label>
+      <input id="section-search" class="search-input" type="search" placeholder="例如：圖論、DP" autocomplete="off">
+      <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+
+      <nav>
+        <a href="#introduction" data-nav-link>Introduction <span>介紹</span></a>
+        <a href="#sorting" data-nav-link>Sorting <span>排序</span></a>
+        <a href="#dp" data-nav-link>Dynamic Programming <span>動態規劃</span></a>
+        <a href="#graph" data-nav-link>Graph Theory <span>圖論</span></a>
+        <a href="#segment-tree" data-nav-link>Segment Tree <span>線段樹</span></a>
+        <a href="#divide" data-nav-link>Divide and Conquer <span>分治法</span></a>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="content">
+      <section id="introduction" class="hero section-card" data-section data-searchable="introduction 介紹 c++ 演算法 競程">
+        <p class="eyebrow">WELCOME TO THE LIBRARY</p>
+        <h1>把複雜問題，拆成可以解的步驟。</h1>
+        <p class="lead">這是一個整理競賽程式設計常用演算法與資料結構的學習庫，提供概念、適用情境與延伸方向，方便快速複習。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#sorting">開始學習</a>
+          <a class="button secondary" href="#graph">查看圖論</a>
+        </div>
+      </section>
+
+      <section id="sorting" class="section-card" data-section data-searchable="sorting 排序 sort quick merge heap binary search">
+        <div class="section-header"><p class="eyebrow">01 / FUNDAMENTALS</p><h2>Sorting <span>排序</span></h2></div>
+        <p>排序是許多最佳化與搜尋技巧的基礎。先確認排序需求，再選擇時間、空間與穩定性的取捨。</p>
+        <div class="topic-grid">
+          <article><h3>Merge Sort</h3><p>穩定排序，時間複雜度 O(n log n)，適合需要保留相等元素順序的情境。</p><code>O(n log n)</code></article>
+          <article><h3>Quick Sort</h3><p>平均速度快，透過 pivot 將資料分割；實作時要留意最壞情況。</p><code>平均 O(n log n)</code></article>
+          <article><h3>Binary Search</h3><p>在單調或已排序的範圍內縮小搜尋空間，常與答案二分搭配使用。</p><code>O(log n)</code></article>
+        </div>
+      </section>
+
+      <section id="dp" class="section-card" data-section data-searchable="dynamic programming dp 動態規劃 knapsack lcs interval">
+        <div class="section-header"><p class="eyebrow">02 / OPTIMIZATION</p><h2>Dynamic Programming <span>動態規劃</span></h2></div>
+        <p>將大問題拆成會重複出現的子問題，保存已計算結果，避免重複遞迴。</p>
+        <div class="topic-grid"><article><h3>建立 DP 的四步驟</h3><p>定義狀態 → 找轉移 → 設定初始值 → 決定計算順序。</p></article><article><h3>常見模型</h3><p>背包、LCS、LIS、區間 DP 與樹形 DP。</p></article><article><h3>檢查重點</h3><p>確認狀態是否足夠描述子問題，並估算記憶體是否需要滾動陣列。</p></article></div>
+      </section>
+
+      <section id="graph" class="section-card" data-section data-searchable="graph theory 圖論 dijkstra bellman floyd bfs dfs mst">
+        <div class="section-header"><p class="eyebrow">03 / CONNECTIONS</p><h2>Graph Theory <span>圖論</span></h2></div>
+        <p>圖論問題先從「節點、邊、方向、權重」開始建模，再選擇符合條件的演算法。</p>
+        <div class="topic-grid"><article><h3>BFS / DFS</h3><p>無權圖的走訪、連通元件、拓撲排序與狀態搜尋。</p></article><article><h3>Dijkstra</h3><p>非負權重圖的單源最短路徑；若存在負邊，請改用其他方法。</p></article><article><h3>MST</h3><p>Kruskal 或 Prim 建立最小生成樹，常與 Disjoint Set Union 搭配。</p></article></div>
+      </section>
+
+      <section id="segment-tree" class="section-card" data-section data-searchable="segment tree 線段樹 lazy propagation range query update">
+        <div class="section-header"><p class="eyebrow">04 / DATA STRUCTURES</p><h2>Segment Tree <span>線段樹</span></h2></div>
+        <p>在線性資料上支援區間查詢與單點／區間更新，典型複雜度為 O(log n)。</p>
+        <div class="callout"><strong>實作提示：</strong>先決定節點合併運算是否具有結合律，再選擇一般線段樹或 Lazy Propagation。</div>
+      </section>
+
+      <section id="divide" class="section-card" data-section data-searchable="divide and conquer 分治 merge sort quick sort">
+        <div class="section-header"><p class="eyebrow">05 / STRATEGY</p><h2>Divide and Conquer <span>分治法</span></h2></div>
+        <p>把問題切成互相獨立的子問題，分別求解後合併答案。Merge Sort 與許多幾何、搜尋問題都使用這個模式。</p>
+        <div class="callout"><strong>思考順序：</strong>如何切分？子問題是否獨立？合併兩個子答案需要多少成本？</div>
+      </section>
+
+      <footer><p>CP Algorithm Library · 以清楚的模型解決問題</p></footer>
+    </main>
+  </div>
+</body>
+</html>
