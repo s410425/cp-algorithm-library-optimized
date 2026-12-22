@@ -126,4 +126,23 @@ footer p { font-size: .85rem; }
 .curriculum-topic details { margin-top: 1rem; color: var(--muted); }
 .curriculum-topic summary { color: var(--accent-strong); cursor: pointer; }
 @media (max-width: 760px) { .curriculum-grid { grid-template-columns: 1fr; } }
+.detailed-topic { grid-column: 1 / -1; }
+.detailed-topic h2 { font-size: 1.45rem; }
+.mini-sim { margin: 1rem 0; padding: .9rem; background: #0a1020; border: 1px solid var(--border); border-radius: .75rem; }
+.mini-title { margin: 0 0 .75rem; color: var(--accent-strong); font-size: .9rem; }
+.mini-stage { min-height: 110px; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .8rem; }
+.mini-item { display: grid; place-items: center; min-width: 58px; min-height: 42px; padding: .45rem .6rem; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--border); border-radius: .5rem; opacity: .45; transition: .35s ease; }
+.mini-item.is-active { color: #07101f; background: var(--accent-strong); border-color: var(--accent-strong); opacity: 1; transform: translateY(-4px); }
+.mini-item.is-current { box-shadow: 0 0 0 3px rgb(126 226 168 / 45%); }
+.mini-stage.mini-flow .mini-item:not(:last-child)::after { content: "→"; margin-left: .6rem; color: var(--accent); }
+.mini-stage.mini-grid { display: grid; grid-template-columns: repeat(3, 48px); justify-content: center; }
+.mini-stage.mini-stack { flex-direction: column-reverse; }
+.mini-stage.mini-branch { flex-wrap: wrap; }
+.mini-caption { margin: .4rem 0 0; color: var(--accent-strong); text-align: center; font-weight: 700; }
+.mini-controls { display: flex; justify-content: center; gap: .4rem; margin-top: .7rem; }
+.mini-controls button { padding: .4rem .65rem; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border); border-radius: .4rem; cursor: pointer; }
+.mini-progress { margin: .4rem 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
+.string-stage .mini-item { min-width: 38px; }
+.mini-sim.is-transformed .string-stage .mini-item:first-child { order: 4; }
+.mini-sim.is-transformed .string-stage .mini-item:last-child { order: 1; }
 
