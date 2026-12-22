@@ -34,3 +34,40 @@
   });
 })();
 
+(() => {
+  const captions = {
+    structure: ["程式原始碼", "載入標頭檔", "進入 main()", "執行指令", "產生輸出"],
+    io: ["資料在輸入端", "cin 讀取", "資料放入變數", "程式處理", "cout 輸出"],
+    types: ["資料進入記憶體", "辨認 int", "辨認 double", "辨認 char", "保存不同型態"],
+    operators: ["兩個數字", "執行除法", "留下商", "取得餘數", "得到結果"],
+    condition: ["開始判斷", "檢查條件", "走向 true 分支", "執行分支內容", "結束判斷"],
+    loop: ["準備開始", "檢查條件", "執行本輪", "更新計數器", "離開迴圈"],
+    nested: ["外層 i = 0", "內層掃描一列", "外層 i = 1", "內層掃描下一列", "完成網格"],
+    function: ["呼叫函式", "建立參數", "進入函式本體", "計算結果", "return 回呼叫端"],
+    array: ["陣列建立", "索引 0", "索引 1", "索引 2", "完成掃描"],
+    matrix: ["定位列與欄", "走到 (0,0)", "走到 (0,1)", "走到 (1,0)", "完成走訪"],
+    string: ["字串建立", "讀取第一個字元", "讀取中間字元", "交換字元", "得到新字串"],
+    recursion: ["第一次呼叫", "建立下一層", "到達 base case", "開始返回", "回到最外層"]
+  };
+  document.querySelectorAll(".mini-sim").forEach((sim) => {
+    const type = sim.dataset.miniSim;
+    const items = [...sim.querySelectorAll(".mini-item")];
+    const total = Math.max(1, Number(sim.dataset.steps || 4));
+    const caption = sim.querySelector("[data-mini-caption]");
+    const progress = sim.querySelector("[data-mini-progress]");
+    let step = 0;
+    const render = () => {
+      items.forEach((item, index) => item.classList.toggle("is-active", index < step));
+      if (type === "matrix") items.forEach((item, index) => item.classList.toggle("is-current", index === Math.max(0, step - 1)));
+      if (type === "string" && step >= 3) sim.classList.add("is-transformed");
+      if (type === "string" && step < 3) sim.classList.remove("is-transformed");
+      if (caption) caption.textContent = (captions[type] || [])[step] || ("步驟 " + step);
+      if (progress) progress.textContent = "步驟 " + step + " / " + total;
+    };
+    sim.querySelector("[data-mini-action=prev]")?.addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
+    sim.querySelector("[data-mini-action=next]")?.addEventListener("click", () => { step = Math.min(total, step + 1); render(); });
+    sim.querySelector("[data-mini-action=reset]")?.addEventListener("click", () => { step = 0; render(); });
+    render();
+  });
+})();
+
