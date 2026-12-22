@@ -1,25 +1,17 @@
 # CP Algorithm Library
 
-一個整理競賽程式設計常用 C++ 演算法與資料結構的單頁學習網站。
+從 C++ 基礎一路到進階競程的六階段互動學習網站。
 
-## 目前內容
+## 六階段課綱
 
-- 排序與二分搜尋
+- C++ 基礎語法
+- STL 標準函式庫
+- 基礎演算法
+- 資料結構與圖論
 - 動態規劃
-- 圖論（BFS、DFS、最短路徑、最小生成樹）
-- 線段樹與區間查詢
-- 分治法
+- 進階競程
 
-每個分類都有獨立教學頁面：`sorting.html`、`dp.html`、`graph.html`、`segment-tree.html`、`divide.html`。
+網站目前只保留六階段正式課綱、總課綱頁與共用樣式／互動程式。每個階段頁包含主題介紹、用途、學習檢查與進度模擬。
 
-## 本次優化
-
-- 使用語意化 HTML、跳過導覽連結與 `aria` 狀態，改善鍵盤及螢幕閱讀器操作。
-- 將 inline JavaScript 拆成 `script.js`，使用 `IntersectionObserver` 更新目前章節。
-- 新增分類搜尋、手機版水平導覽與 reduced-motion 支援。
-- 統一 CSS token、響應式卡片版面與焦點樣式。
-
-## 本機預覽
-
-直接用瀏覽器開啟 `index.html` 即可預覽；網站不需要建置工具或第三方套件。
+本機開啟 index.html 或 curriculum.html 即可預覽。
 
