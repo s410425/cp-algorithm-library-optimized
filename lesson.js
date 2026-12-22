@@ -343,9 +343,452 @@ const topicDetails = {
   }
 };
 
-const getTopicDetails = () => {
+const getTopicFile = () => {
   const match = location.href.match(/([^/?#]+\.html)(?:[?#]|$)/);
-  return topicDetails[match?.[1] || ""];
+  return match?.[1] || "";
+};
+
+const getTopicDetails = () => topicDetails[getTopicFile()];
+
+const scene = (type, data = {}) => ({ type, ...data });
+const topicAnimations = {
+  "phase-1-01-program-structure.html": scene("flow", { items: ["#include <iostream>", "using namespace std", "int main()", "執行 cout", "輸出完成"] }),
+  "phase-1-02-input-output.html": scene("flow", { items: ["輸入：7 3", "x = 7、y = 3", "sum = x + y", "cout << sum", "輸出：10"] }),
+  "phase-1-04-operators.html": scene("flow", { items: ["17、5", "17 / 5", "商 = 3", "17 % 5", "餘數 = 2"] }),
+  "phase-1-05-conditions.html": scene("graph", { mode: "branch", nodes: ["分數 72", "score >= 60？", "if：及格", "else：不及格"], edges: [[0, 1], [1, 2], [1, 3]], visitedStates: [[0], [0, 1], [0, 1, 2], [0, 1, 2], [0, 1, 2]] }),
+  "phase-1-06-loops.html": scene("array", { mode: "scan", values: [2, 4, 6, 8, 10], label: "for：i 從 0 走到 4" }),
+  "phase-1-07-nested-loops.html": scene("grid", { rows: 3, cols: 4, values: ["(0,0)", "(0,1)", "(0,2)", "(0,3)", "(1,0)", "(1,1)", "(1,2)", "(1,3)", "(2,0)", "(2,1)", "(2,2)", "(2,3)"], mode: "fill", label: "外層列 r、內層欄 c" }),
+  "phase-1-08-functions.html": scene("stack", { mode: "call", states: [["main()"], ["main()", "add(3, 4)"], ["main()", "add：a + b"], ["main()", "return 7"], ["main()：答案 = 7"]] }),
+  "phase-1-09-one-dimensional-array.html": scene("array", { mode: "max", values: [4, 7, 2, 9, 5], label: "掃描陣列並更新最大值" }),
+  "phase-1-10-two-dimensional-array.html": scene("grid", { rows: 3, cols: 4, values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], mode: "scan", label: "row-major：先列後欄" }),
+  "phase-1-11-strings.html": scene("array", { mode: "string", values: ["C", "O", "D", "E"], label: "逐字元讀取 string" }),
+  "phase-1-12-pointers-references-recursion.html": scene("stack", { mode: "recursion", states: [["main：n = 3"], ["main：n = 3", "f(2)"], ["main：n = 3", "f(2)", "f(1)"], ["main：n = 3", "f(2)", "f(1)", "base case"], ["返回：1 → 2 → 3"]] }),
+  "phase-2-01-pair-vector.html": scene("array", { mode: "vector", values: ["(1,4)", "(2,7)", "(3,2)", "(4,9)"], label: "vector<pair<int,int>>" }),
+  "phase-2-02-stack-queue-deque.html": scene("stack", { mode: "containers", states: [["stack：—", "queue：—", "deque：—"], ["stack：A", "queue：A", "deque：A"], ["stack：B → A", "queue：A → B", "deque：A → B"], ["pop：B", "front：A", "pop_front：A"], ["剩下：A", "剩下：B", "剩下：B"]] }),
+  "phase-2-03-map-set.html": scene("tree", { mode: "ordered", nodes: [{ label: "key 2", value: "B" }, { label: "key 1", value: "A" }, { label: "key 3", value: "C" }, { label: "set：5", value: "" }, { label: "set：8", value: "" }], edges: [[0, 1], [0, 2], [2, 3], [2, 4]] }),
+  "phase-2-04-unordered-containers.html": scene("hash", { buckets: 4, values: ["apple", "banana", "apple", "cat"], label: "雜湊桶：平均 O(1) 查找" }),
+  "phase-2-05-sort-reverse.html": scene("sort", { states: [[4, 1, 3, 2], [1, 4, 3, 2], [1, 3, 4, 2], [1, 3, 2, 4], [4, 2, 3, 1]], label: "sort 後再 reverse" }),
+  "phase-2-06-bounds.html": scene("array", { mode: "bounds", values: [1, 2, 2, 2, 5, 8], label: "target = 2：找左右邊界" }),
+  "phase-2-07-priority-queue.html": scene("tree", { mode: "heap", nodes: [{ label: "9", value: "top" }, { label: "7", value: "" }, { label: "6", value: "" }, { label: "3", value: "" }, { label: "4", value: "" }, { label: "2", value: "" }, { label: "5", value: "" }], edges: [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]] }),
+  "phase-3-01-brute-force.html": scene("grid", { rows: 2, cols: 4, values: ["{A,B}", "{A,C}", "{B,C}", "{A,B,C}", "✓", "✗", "✗", "✓"], mode: "candidates", label: "逐一檢查所有組合" }),
+  "phase-3-02-simulation.html": scene("flow", { items: ["位置 x = 0", "事件：向右", "位置 x = 1", "事件：向右", "位置 x = 2"], label: "照事件順序更新狀態" }),
+  "phase-3-03-sorting-algorithms.html": scene("sort", { states: [[5, 2, 8, 1, 4], [2, 5, 8, 1, 4], [1, 2, 5, 8, 4], [1, 2, 4, 5, 8], [1, 2, 4, 5, 8]], label: "比較、交換、完成排序" }),
+  "phase-3-04-prefix-sum.html": scene("array", { mode: "prefix", values: [2, 4, 1, 3, 5], label: "prefix：前面元素的累積總和" }),
+  "phase-3-05-difference-array.html": scene("array", { mode: "difference", values: [2, 2, 2, 2, 2], label: "區間 [1,3] 全部加 3" }),
+  "phase-3-06-binary-search.html": scene("array", { mode: "binary", values: [1, 3, 5, 7, 9, 11, 13], label: "target = 9：每次排除一半" }),
+  "phase-3-07-greedy.html": scene("interval", { intervals: [[1, 3], [2, 5], [4, 6], [6, 8]], label: "每次選最早結束的區間" }),
+  "phase-3-08-two-pointers.html": scene("array", { mode: "pointers", values: [1, 2, 4, 6, 8, 9], label: "left + right 尋找總和 10" }),
+  "phase-4-01-bfs-dfs.html": scene("graph", { mode: "visit", nodes: ["S", "A", "B", "C", "T"], edges: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]], visitedStates: [[0], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]], edgeStates: [[0], [0, 1], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]] }),
+  "phase-4-02-dsu.html": scene("graph", { mode: "groups", nodes: ["1", "2", "3", "4", "5"], edges: [[0, 1], [1, 2], [3, 4]], groupStates: [[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]], edgeStates: [[], [0], [0, 1], [0, 1, 2], [0, 1, 2]] }),
+  "phase-4-03-bit.html": scene("bit", { values: [2, 1, 3, 4, 2, 5, 1, 3], label: "BIT：更新 index 3，查詢前綴" }),
+  "phase-4-05-lazy-propagation.html": scene("tree", { mode: "lazy", nodes: [{ label: "[0,7]", value: "sum=36" }, { label: "[0,3]", value: "sum=10" }, { label: "[4,7]", value: "sum=26" }, { label: "[0,1]", value: "3" }, { label: "[2,3]", value: "7" }, { label: "[4,5]", value: "11" }, { label: "[6,7]", value: "15" }], edges: [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]] }),
+  "phase-4-06-dijkstra.html": scene("graph", { mode: "distance", nodes: ["S", "A", "B", "C", "T"], edges: [[0, 1, "4"], [0, 2, "2"], [2, 1, "1"], [1, 3, "3"], [2, 3, "5"], [3, 4, "2"]], nodeValueStates: [["0", "∞", "∞", "∞", "∞"], ["0", "4", "2", "∞", "∞"], ["0", "3", "2", "∞", "∞"], ["0", "3", "2", "6", "∞"], ["0", "3", "2", "6", "8"]] }),
+  "phase-4-07-bellman-ford.html": scene("graph", { mode: "relax", nodes: ["S", "A", "B", "T"], edges: [[0, 1, "4"], [0, 2, "5"], [1, 2, "-2"], [2, 3, "3"]], nodeValueStates: [["0", "∞", "∞", "∞"], ["0", "4", "5", "∞"], ["0", "4", "2", "∞"], ["0", "4", "2", "5"], ["0", "4", "2", "5"]], edgeStates: [[], [0, 1], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3]] }),
+  "phase-4-08-floyd.html": scene("matrix", { rows: 4, cols: 4, values: ["0", "4", "∞", "∞", "∞", "0", "-2", "∞", "∞", "∞", "0", "3", "∞", "∞", "∞", "0"], label: "k：允許的中繼點逐步增加" }),
+  "phase-4-09-mst.html": scene("graph", { mode: "mst", nodes: ["A", "B", "C", "D", "E"], edges: [[0, 1, "1"], [1, 2, "2"], [0, 2, "4"], [2, 3, "1"], [3, 4, "3"], [1, 4, "5"]], edgeStates: [[], [0], [0, 3], [0, 3, 1], [0, 3, 1, 4], [0, 3, 1, 4]] }),
+  "phase-5-01-one-dimensional-dp.html": scene("array", { mode: "dp1", values: [1, 1, 2, 3, 5, 8], label: "dp[i]：前兩階推導目前答案" }),
+  "phase-5-02-two-dimensional-dp.html": scene("grid", { rows: 4, cols: 5, values: ["0", "1", "2", "3", "4", "1", "1", "2", "3", "4", "2", "2", "2", "3", "4", "3", "3", "3", "3", "4"], mode: "dp", label: "每格由上方與左方狀態轉移" }),
+  "phase-5-03-knapsack-dp.html": scene("grid", { rows: 3, cols: 6, values: ["0", "0", "0", "0", "0", "0", "0", "0", "6", "6", "6", "6", "0", "0", "6", "10", "12", "12"], mode: "dp", label: "物品逐列加入背包表格" }),
+  "phase-5-04-lcs-lis.html": scene("grid", { rows: 4, cols: 5, values: ["0", "0", "0", "0", "0", "0", "1", "1", "1", "1", "0", "1", "2", "2", "2", "0", "1", "2", "2", "3"], mode: "dp", label: "比較序列尾端並延長長度" }),
+  "phase-5-05-interval-dp.html": scene("grid", { rows: 4, cols: 4, values: ["0", "2", "5", "9", "", "0", "3", "7", "", "", "0", "4", "", "", "", "0"], mode: "triangle", label: "區間長度由短到長" }),
+  "phase-5-06-tree-dp.html": scene("tree", { mode: "dp", nodes: [{ label: "root", value: "?" }, { label: "A", value: "?" }, { label: "B", value: "?" }, { label: "C", value: "3" }, { label: "D", value: "2" }, { label: "E", value: "4" }, { label: "F", value: "1" }], edges: [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]] }),
+  "phase-5-07-bitmask-dp.html": scene("bitmask", { values: ["000", "001", "010", "011", "100", "101", "110", "111"], label: "每一個 bit 代表是否選取元素" }),
+  "phase-5-08-digit-dp.html": scene("array", { mode: "digit", values: ["3", "7", "4", "2"], label: "從高位到低位建立狀態" }),
+  "phase-6-01-number-theory.html": scene("flow", { items: ["gcd(48,18)", "48 % 18 = 12", "18 % 12 = 6", "12 % 6 = 0", "答案 gcd = 6"] }),
+  "phase-6-02-string-algorithms.html": scene("array", { mode: "match", values: ["a", "b", "a", "b", "a", "c", "a"], label: "模式 aba：失敗後沿用前綴資訊" }),
+  "phase-6-03-advanced-segment-tree.html": scene("tree", { mode: "advanced", nodes: [{ label: "[0,7]", value: "max=9" }, { label: "[0,3]", value: "max=7" }, { label: "[4,7]", value: "max=9" }, { label: "[0,1]", value: "4" }, { label: "[2,3]", value: "7" }, { label: "[4,5]", value: "6" }, { label: "[6,7]", value: "9" }], edges: [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]] }),
+  "phase-6-04-divide-conquer-optimization.html": scene("tree", { mode: "divide", nodes: [{ label: "DP[0..7]", value: "" }, { label: "左半", value: "" }, { label: "右半", value: "" }, { label: "0..3", value: "k=1" }, { label: "4..7", value: "k=5" }], edges: [[0, 1], [0, 2], [1, 3], [2, 4]] }),
+  "phase-6-05-network-flow.html": scene("graph", { mode: "flow", nodes: ["S", "A", "B", "T"], edges: [[0, 1, "0/5"], [0, 2, "0/4"], [1, 3, "0/3"], [2, 3, "0/6"], [1, 2, "0/2"]], edgeStates: [[], [0, 2], [0, 2, 1, 3], [0, 2, 1, 3, 4], [0, 2, 1, 3, 4]] }),
+  "phase-6-06-scc.html": scene("graph", { mode: "scc", nodes: ["A", "B", "C", "D", "E"], edges: [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 3]], groupStates: [[0], [0, 1], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4]], edgeStates: [[0], [0, 1], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4]] }),
+  "phase-6-07-advanced-graph.html": scene("graph", { mode: "advanced", nodes: ["S", "A", "B", "C", "D", "T"], edges: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [4, 5], [2, 5]], visitedStates: [[0], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5]], edgeStates: [[0], [0, 1], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5]] })
+};
+
+const topicElement = (tag, className, text = "") => {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== "") element.textContent = text;
+  return element;
+};
+
+const topicSvg = (tag, attrs = {}) => {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, value));
+  return element;
+};
+
+const topicCell = (value, index, className = "") => {
+  const cell = topicElement("div", `topic-cell ${className}`.trim(), value);
+  cell.dataset.index = index;
+  return cell;
+};
+
+const buildFlowScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-flow-canvas");
+  const track = topicElement("div", "topic-flow-track");
+  const items = config.items.map((item, index) => {
+    const element = topicElement("div", "topic-flow-item", item);
+    element.dataset.index = index;
+    track.append(element);
+    return element;
+  });
+  canvas.append(track);
+  if (config.label) canvas.append(topicElement("p", "topic-scene-label", config.label));
+  stage.append(canvas);
+  return (step) => items.forEach((item, index) => {
+    item.classList.toggle("is-reached", index <= step);
+    item.classList.toggle("is-current", index === step);
+  });
+};
+
+const buildArrayScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-array-canvas");
+  const rows = {};
+  const makeRow = (name, values) => {
+    const row = topicElement("div", "topic-row");
+    row.append(topicElement("span", "topic-row-label", name));
+    const cells = values.map((value, index) => topicCell(value, index));
+    cells.forEach((cell) => row.append(cell));
+    canvas.append(row);
+    rows[name] = cells;
+  };
+  makeRow(config.mode === "vector" ? "vector" : "資料", config.values);
+  if (config.mode === "prefix") makeRow("prefix", config.values.map(() => "—"));
+  if (config.mode === "difference") {
+    makeRow("差分", config.values.map((_, index) => index === 0 ? "2" : "0"));
+    makeRow("更新後", config.values.map(() => "—"));
+  }
+  if (config.mode === "match") makeRow("pattern", ["a", "b", "a"]);
+  const marker = topicElement("div", "topic-array-marker");
+  canvas.append(marker);
+  if (config.label) canvas.append(topicElement("p", "topic-scene-label", config.label));
+  stage.append(canvas);
+  const prefix = config.values.reduce((acc, value) => {
+    acc.push((acc.at(-1) || 0) + Number(value || 0));
+    return acc;
+  }, []);
+  const maxStates = [0, 1, 1, 3, 3];
+  const bounds = [[0, 5], [0, 2], [2, 2], [2, 2], [2, 2]];
+  const lowerStates = [0, 0, 1, 1, 1];
+  const upperStates = [6, 6, 6, 4, 4];
+  const pointerStates = [[0, 5], [0, 5], [1, 5], [2, 4], [2, 3]];
+  return (step) => {
+    const values = [...(config.values || [])];
+    Object.values(rows).flat().forEach((cell) => cell.classList.remove("is-reached", "is-current", "is-best", "is-range", "is-pointer"));
+    if (config.mode === "prefix") {
+      rows.prefix.forEach((cell, index) => { cell.textContent = index <= step ? String(prefix[index]) : "—"; cell.classList.toggle("is-reached", index <= step); cell.classList.toggle("is-current", index === step); });
+      rows["資料"].forEach((cell, index) => cell.classList.toggle("is-reached", index <= step));
+    } else if (config.mode === "difference") {
+      const updated = step >= 2 ? [2, 5, 5, 5, 2] : [2, 2, 2, 2, 2];
+      const diff = step >= 1 ? [2, 3, 0, 0, -3] : [2, 0, 0, 0, 0];
+      rows["資料"].forEach((cell, index) => { cell.textContent = values[index]; cell.classList.toggle("is-reached", index <= step); });
+      rows["差分"].forEach((cell, index) => { cell.textContent = diff[index]; cell.classList.toggle("is-reached", index <= step); });
+      rows["更新後"].forEach((cell, index) => { cell.textContent = step >= 2 ? updated[index] : "—"; cell.classList.toggle("is-reached", step >= 2); cell.classList.toggle("is-current", index === step && step >= 2); });
+    } else if (config.mode === "binary") {
+      const range = bounds[Math.min(step, bounds.length - 1)];
+      const mid = [3, 1, 2, 2, 2][Math.min(step, 4)];
+      rows["資料"].forEach((cell, index) => { cell.classList.toggle("is-range", index >= range[0] && index <= range[1]); cell.classList.toggle("is-current", index === mid); });
+      marker.textContent = `L=${range[0]}　M=${mid}　R=${range[1]}`;
+    } else if (config.mode === "bounds") {
+      const lower = lowerStates[Math.min(step, 4)];
+      const upper = upperStates[Math.min(step, 4)];
+      rows["資料"].forEach((cell, index) => { cell.classList.toggle("is-range", index >= lower && index < upper); cell.classList.toggle("is-current", index === lower || index === upper - 1); });
+      marker.textContent = `lower_bound → ${lower}　 upper_bound → ${upper}`;
+    } else if (config.mode === "pointers") {
+      const [left, right] = pointerStates[Math.min(step, pointerStates.length - 1)];
+      rows["資料"].forEach((cell, index) => { cell.classList.toggle("is-reached", index >= left && index <= right); cell.classList.toggle("is-pointer", index === left || index === right); });
+      marker.textContent = `left=${left}　right=${right}　總和=${values[left] + values[right]}`;
+    } else if (config.mode === "max") {
+      const current = Math.min(step, values.length - 1);
+      const best = maxStates[Math.min(step, maxStates.length - 1)];
+      rows["資料"].forEach((cell, index) => { cell.classList.toggle("is-reached", index <= current); cell.classList.toggle("is-current", index === current); cell.classList.toggle("is-best", index === best); });
+      marker.textContent = `目前 index=${current}　max=${values[best]}`;
+    } else if (config.mode === "dp1") {
+      rows["資料"].forEach((cell, index) => { cell.classList.toggle("is-reached", index <= step); cell.classList.toggle("is-current", index === step); });
+      marker.textContent = `dp[${Math.min(step, values.length - 1)}] 已由前面狀態推導`;
+    } else if (config.mode === "digit") {
+      rows["資料"].forEach((cell, index) => { cell.classList.toggle("is-reached", index <= step); cell.classList.toggle("is-current", index === step); });
+      marker.textContent = `位置 ${Math.min(step + 1, values.length)}：tight ${step < 3 ? "true" : "false"}`;
+    } else if (config.mode === "match") {
+      rows["資料"].forEach((cell, index) => { cell.classList.toggle("is-reached", index <= step); cell.classList.toggle("is-current", index === step); });
+      marker.textContent = step < 3 ? `比較文字第 ${step + 1} 格` : "沿用前綴 aba，跳過重複比較";
+    } else {
+      const current = Math.min(step, values.length - 1);
+      rows[Object.keys(rows)[0]].forEach((cell, index) => { cell.classList.toggle("is-reached", index <= current); cell.classList.toggle("is-current", index === current); });
+      marker.textContent = `目前位置 index=${current}`;
+    }
+  };
+};
+
+const buildGridScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-grid-canvas");
+  const grid = topicElement("div", "topic-grid-visual");
+  grid.style.gridTemplateColumns = `repeat(${config.cols}, minmax(42px, 1fr))`;
+  const cells = (config.values || []).map((value, index) => {
+    const cell = topicCell(value, index, "topic-grid-cell");
+    grid.append(cell);
+    return cell;
+  });
+  canvas.append(grid);
+  const marker = topicElement("p", "topic-scene-label");
+  canvas.append(marker);
+  stage.append(canvas);
+  return (step) => {
+    const amount = config.mode === "triangle" ? Math.min(config.values.length, (step + 1) * 2) : config.mode === "candidates" ? Math.min(config.values.length, step + 2) : Math.min(config.values.length, [1, Math.ceil(config.values.length * .25), Math.ceil(config.values.length * .5), Math.ceil(config.values.length * .75), config.values.length][step]);
+    cells.forEach((cell, index) => {
+      cell.classList.toggle("is-reached", index < amount);
+      cell.classList.toggle("is-current", index === Math.min(amount, cells.length - 1));
+      if (config.mode === "triangle") cell.classList.toggle("is-range", index % config.cols <= Math.floor(index / config.cols));
+      if (config.mode === "candidates" && index >= 4) cell.classList.add("is-best");
+    });
+    marker.textContent = config.label ? `${config.label}　目前處理 ${Math.min(amount, cells.length)} 格` : `目前填入 ${Math.min(amount, cells.length)} 格`;
+  };
+};
+
+const buildSortScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-bars-canvas");
+  const bars = config.states[0].map((value, index) => {
+    const bar = topicElement("div", "topic-bar", String(value));
+    bar.dataset.index = index;
+    canvas.append(bar);
+    return bar;
+  });
+  const label = topicElement("p", "topic-scene-label", config.label || "比較並交換元素");
+  canvas.append(label);
+  stage.append(canvas);
+  return (step) => {
+    const values = config.states[Math.min(step, config.states.length - 1)];
+    const max = Math.max(...values);
+    bars.forEach((bar, index) => {
+      bar.textContent = String(values[index]);
+      bar.style.setProperty("--bar-height", `${42 + values[index] / max * 105}px`);
+      bar.classList.toggle("is-reached", index <= step);
+      bar.classList.toggle("is-current", index === Math.min(step, values.length - 1));
+      bar.classList.toggle("is-sorted", step === config.states.length - 1 || index < step);
+    });
+  };
+};
+
+const graphPositions = (count) => {
+  if (count <= 4) return [[80, 140], [270, 140], [470, 70], [470, 220]].slice(0, count);
+  if (count === 5) return [[70, 140], [210, 55], [210, 225], [390, 140], [560, 140]];
+  return [[65, 140], [190, 55], [190, 225], [350, 55], [350, 225], [555, 140]].slice(0, count);
+};
+
+const buildGraphScene = (stage, config) => {
+  const layout = topicElement("div", "topic-graph-layout");
+  const svg = topicSvg("svg", { class: "topic-svg", viewBox: "0 0 620 280", role: "img", "aria-label": "逐步變化的圖論動畫" });
+  const positions = graphPositions(config.nodes.length);
+  const edgeEls = [];
+  const edgeLabels = [];
+  config.edges.forEach((edge, index) => {
+    const [from, to, label] = edge;
+    const line = topicSvg("line", { class: "topic-edge", x1: positions[from][0], y1: positions[from][1], x2: positions[to][0], y2: positions[to][1] });
+    line.dataset.index = index;
+    svg.append(line);
+    edgeEls.push(line);
+    if (label !== undefined) {
+      const text = topicSvg("text", { class: "topic-edge-label", x: (positions[from][0] + positions[to][0]) / 2, y: (positions[from][1] + positions[to][1]) / 2 - 8 });
+      text.textContent = label;
+      svg.append(text);
+      edgeLabels.push(text);
+    }
+  });
+  const nodeEls = config.nodes.map((label, index) => {
+    const group = topicSvg("g", { class: "topic-node-group" });
+    const circle = topicSvg("circle", { class: "topic-node", cx: positions[index][0], cy: positions[index][1], r: 29 });
+    const text = topicSvg("text", { class: "topic-node-label", x: positions[index][0], y: positions[index][1] + 5 });
+    text.textContent = label;
+    const value = topicSvg("text", { class: "topic-node-value", x: positions[index][0], y: positions[index][1] + 48 });
+    group.append(circle, text, value);
+    svg.append(group);
+    return { group, circle, text, value };
+  });
+  const side = topicElement("div", "topic-side-panel");
+  side.append(topicElement("div", "topic-side-title", config.mode === "distance" || config.mode === "relax" ? "距離表" : config.mode === "mst" ? "已選邊" : config.mode === "flow" ? "殘餘容量" : "目前狀態"));
+  const status = topicElement("div", "topic-side-status");
+  side.append(status);
+  layout.append(svg, side);
+  stage.append(layout);
+  const states = config.visitedStates || config.groupStates || [];
+  return (step) => {
+    const activeNodes = states[step] || states[states.length - 1] || config.nodes.map((_, index) => index).slice(0, step + 1);
+    const activeEdges = config.edgeStates?.[step] || [];
+    nodeEls.forEach((node, index) => {
+      node.group.classList.toggle("is-active", activeNodes.includes(index));
+      node.group.classList.toggle("is-current", activeNodes.at(-1) === index);
+      if (config.nodeValueStates) node.value.textContent = config.nodeValueStates[Math.min(step, config.nodeValueStates.length - 1)][index] || "";
+      else if (config.mode === "scc") node.value.textContent = activeNodes.includes(index) ? `C${index < 3 ? 1 : 2}` : "";
+      else node.value.textContent = "";
+    });
+    edgeEls.forEach((edge, index) => { edge.classList.toggle("is-active", activeEdges.includes(index) || (!config.edgeStates && index < step)); });
+    if (config.mode === "flow") edgeLabels.forEach((label, index) => { label.textContent = activeEdges.includes(index) ? config.edges[index][2].replace(/^0/, "1") : config.edges[index][2]; });
+    const activeLabels = activeNodes.map((index) => config.nodes[index]).join(" → ") || "尚未走訪";
+    if (config.mode === "distance" || config.mode === "relax") status.textContent = (config.nodeValueStates?.[Math.min(step, config.nodeValueStates.length - 1)] || []).join("　");
+    else if (config.mode === "mst") status.textContent = activeEdges.length ? activeEdges.map((index) => `${config.nodes[config.edges[index][0]]}-${config.nodes[config.edges[index][1]]}`).join("，") : "等待選邊";
+    else if (config.mode === "flow") status.textContent = `增廣路徑 ${step + 1}：${activeLabels}`;
+    else if (config.mode === "scc") status.textContent = `目前縮點：${activeLabels}`;
+    else status.textContent = `目前走訪：${activeLabels}`;
+  };
+};
+
+const treePositions = (count) => {
+  if (count <= 5) return [[320, 38], [170, 125], [470, 125], [90, 220], [250, 220]].slice(0, count);
+  return [[320, 38], [170, 125], [470, 125], [90, 220], [250, 220], [390, 220], [550, 220]].slice(0, count);
+};
+
+const buildTreeScene = (stage, config) => {
+  const layout = topicElement("div", "topic-tree-layout");
+  const svg = topicSvg("svg", { class: "topic-svg", viewBox: "0 0 640 270", role: "img", "aria-label": "逐步變化的樹狀結構動畫" });
+  const positions = treePositions(config.nodes.length);
+  const edgeEls = [];
+  config.edges.forEach((edge, index) => {
+    const line = topicSvg("line", { class: "topic-edge", x1: positions[edge[0]][0], y1: positions[edge[0]][1], x2: positions[edge[1]][0], y2: positions[edge[1]][1] });
+    line.dataset.index = index;
+    svg.append(line);
+    edgeEls.push(line);
+  });
+  const nodeEls = config.nodes.map((node, index) => {
+    const group = topicSvg("g", { class: "topic-tree-node" });
+    const rect = topicSvg("rect", { class: "topic-tree-rect", x: positions[index][0] - 45, y: positions[index][1] - 24, width: 90, height: 48, rx: 9 });
+    const label = topicSvg("text", { class: "topic-tree-label", x: positions[index][0], y: positions[index][1] - 4 });
+    label.textContent = node.label;
+    const value = topicSvg("text", { class: "topic-tree-value", x: positions[index][0], y: positions[index][1] + 15 });
+    value.textContent = node.value;
+    group.append(rect, label, value);
+    svg.append(group);
+    return { group, rect, value };
+  });
+  const side = topicElement("div", "topic-side-panel");
+  side.append(topicElement("div", "topic-side-title", config.mode === "heap" ? "堆頂" : config.mode === "lazy" ? "lazy 標記" : "目前狀態"));
+  const status = topicElement("div", "topic-side-status");
+  side.append(status);
+  layout.append(svg, side);
+  stage.append(layout);
+  return (step) => {
+    const activeCount = Math.min(config.nodes.length, Math.max(1, step + 1));
+    const active = config.mode === "divide" && step >= 1 ? [0, 1, 2] : config.mode === "lazy" && step >= 2 ? [0, 1, 4] : config.mode === "heap" ? config.nodes.map((_, index) => index).slice(0, activeCount) : config.nodes.map((_, index) => index).slice(0, activeCount);
+    nodeEls.forEach((node, index) => {
+      node.group.classList.toggle("is-active", active.includes(index));
+      node.group.classList.toggle("is-current", index === active.at(-1));
+      if (config.mode === "dp" && step >= 3 && index === 0) node.value.textContent = "best=7";
+      if (config.mode === "lazy" && index === 0 && step >= 2) node.value.textContent = "lazy=+3";
+      if (config.mode === "divide" && step >= 3 && index > 2) node.value.textContent = "選定 k";
+    });
+    edgeEls.forEach((edge, index) => edge.classList.toggle("is-active", index < Math.max(0, step)));
+    if (config.mode === "heap") status.textContent = `top = ${config.nodes[0].label}　目前加入 ${activeCount} 個元素`;
+    else if (config.mode === "lazy") status.textContent = step < 2 ? "尚未下推標記" : "更新先留在完整覆蓋的節點";
+    else if (config.mode === "divide") status.textContent = step < 2 ? "完整問題" : "切成左右子問題，再合併答案";
+    else status.textContent = `已計算 ${active.length} 個節點`;
+  };
+};
+
+const buildStackScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-stack-canvas");
+  const title = topicElement("p", "topic-scene-label", config.mode === "containers" ? "三種容器的資料順序" : "呼叫堆疊由上往下變化");
+  const lanes = topicElement("div", "topic-stack-lanes");
+  canvas.append(lanes, title);
+  stage.append(canvas);
+  return (step) => {
+    lanes.innerHTML = "";
+    const state = config.states[Math.min(step, config.states.length - 1)];
+    if (config.mode === "containers") {
+      state.forEach((line) => {
+        const lane = topicElement("div", "topic-stack-lane", line);
+        lanes.append(lane);
+      });
+    } else {
+      state.forEach((frame, index) => {
+        const frameEl = topicElement("div", `topic-stack-frame ${index === state.length - 1 ? "is-current" : ""}`.trim(), frame);
+        frameEl.style.setProperty("--stack-index", index);
+        lanes.append(frameEl);
+      });
+    }
+  };
+};
+
+const buildHashScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-hash-canvas");
+  const buckets = Array.from({ length: config.buckets }, (_, index) => {
+    const bucket = topicElement("div", "topic-bucket");
+    bucket.append(topicElement("span", "topic-bucket-id", `bucket ${index}`));
+    bucket.append(topicElement("span", "topic-bucket-value", "—"));
+    canvas.append(bucket);
+    return bucket;
+  });
+  canvas.append(topicElement("p", "topic-scene-label", config.label));
+  stage.append(canvas);
+  return (step) => {
+    buckets.forEach((bucket, index) => {
+      const value = config.values.filter((_, valueIndex) => valueIndex <= step && valueIndex % config.buckets === index).at(-1) || "—";
+      bucket.querySelector(".topic-bucket-value").textContent = value;
+      bucket.classList.toggle("is-active", value !== "—");
+      bucket.classList.toggle("is-current", valueIndexForHash(config.values, step, index));
+    });
+  };
+};
+
+const valueIndexForHash = (values, step, bucketIndex) => step % 4 === bucketIndex && step < values.length;
+
+const buildBitScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-bit-canvas");
+  const row = topicElement("div", "topic-row");
+  row.append(topicElement("span", "topic-row-label", "index"));
+  const cells = config.values.map((value, index) => { const cell = topicCell(`${index + 1}:${value}`, index); row.append(cell); return cell; });
+  const ranges = topicElement("div", "topic-bit-ranges");
+  for (let length = 1; length <= 4; length *= 2) ranges.append(topicElement("span", "topic-bit-range", `lowbit=${length}`));
+  canvas.append(row, ranges, topicElement("p", "topic-scene-label", config.label));
+  stage.append(canvas);
+  return (step) => {
+    const current = Math.min(config.values.length - 1, [2, 2, 3, 5, 7][step]);
+    cells.forEach((cell, index) => { cell.classList.toggle("is-reached", index <= current); cell.classList.toggle("is-current", index === current); });
+    ranges.querySelectorAll(".topic-bit-range").forEach((range, index) => range.classList.toggle("is-active", index <= step));
+  };
+};
+
+const buildIntervalScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-interval-canvas");
+  const intervals = config.intervals.map((interval, index) => {
+    const bar = topicElement("div", "topic-interval-bar", `[${interval[0]}, ${interval[1]}]`);
+    bar.style.left = `${interval[0] * 9 + 4}%`;
+    bar.style.width = `${(interval[1] - interval[0]) * 9 + 11}%`;
+    bar.style.top = `${index * 42 + 10}px`;
+    canvas.append(bar);
+    return bar;
+  });
+  canvas.style.minHeight = `${config.intervals.length * 42 + 30}px`;
+  canvas.append(topicElement("p", "topic-scene-label", config.label));
+  stage.append(canvas);
+  return (step) => intervals.forEach((bar, index) => { bar.classList.toggle("is-reached", index <= step); bar.classList.toggle("is-current", index === step); });
+};
+
+const buildBitmaskScene = (stage, config) => {
+  const canvas = topicElement("div", "topic-bitmask-canvas");
+  const cells = config.values.map((value, index) => {
+    const cell = topicElement("div", "topic-bitmask-cell");
+    cell.append(topicElement("strong", "topic-bitmask-value", value), topicElement("span", "topic-bitmask-score", `dp = ${index * 2}`));
+    canvas.append(cell);
+    return cell;
+  });
+  canvas.append(topicElement("p", "topic-scene-label", config.label));
+  stage.append(canvas);
+  return (step) => cells.forEach((cell, index) => { cell.classList.toggle("is-reached", index <= Math.min(step + 1, cells.length - 1)); cell.classList.toggle("is-current", index === Math.min(step + 1, cells.length - 1)); });
+};
+
+const buildTopicStage = (stage, config) => {
+  stage.className = "rich-stage topic-stage";
+  stage.innerHTML = "";
+  if (config.type === "flow") return buildFlowScene(stage, config);
+  if (config.type === "array") return buildArrayScene(stage, config);
+  if (config.type === "grid" || config.type === "matrix") return buildGridScene(stage, config);
+  if (config.type === "sort") return buildSortScene(stage, config);
+  if (config.type === "graph") return buildGraphScene(stage, config);
+  if (config.type === "tree") return buildTreeScene(stage, config);
+  if (config.type === "stack") return buildStackScene(stage, config);
+  if (config.type === "hash") return buildHashScene(stage, config);
+  if (config.type === "bit") return buildBitScene(stage, config);
+  if (config.type === "interval") return buildIntervalScene(stage, config);
+  if (config.type === "bitmask") return buildBitmaskScene(stage, config);
+  return buildFlowScene(stage, { items: ["開始", "處理", "完成"] });
 };
 
 (() => {
@@ -402,6 +845,29 @@ const getTopicDetails = () => {
       };
       demo.querySelector("[data-rich-action=prev]")?.addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
       demo.querySelector("[data-rich-action=next]")?.addEventListener("click", () => { step = Math.min(states.length - 1, step + 1); render(); });
+      demo.querySelector("[data-rich-action=reset]")?.addEventListener("click", () => { step = 0; render(); });
+      render();
+      return;
+    }
+    const animation = topicAnimations[getTopicFile()];
+    if (animation) {
+      const stage = demo.querySelector(".rich-stage");
+      const caption = demo.querySelector("[data-rich-caption]");
+      const detail = demo.querySelector("[data-rich-detail]");
+      const progress = demo.querySelector("[data-rich-progress]");
+      const details = getTopicDetails();
+      const total = 4;
+      const renderStage = buildTopicStage(stage, animation);
+      let step = 0;
+      const render = () => {
+        renderStage(step);
+        const message = details?.steps?.[step] || `目前正在執行第 ${step + 1} 個狀態`;
+        caption.textContent = message;
+        detail.textContent = step === total && details?.focus ? details.focus : `觀察畫面中的資料變化：${message}`;
+        progress.textContent = `步驟 ${step + 1} / ${total + 1}`;
+      };
+      demo.querySelector("[data-rich-action=prev]")?.addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
+      demo.querySelector("[data-rich-action=next]")?.addEventListener("click", () => { step = Math.min(total, step + 1); render(); });
       demo.querySelector("[data-rich-action=reset]")?.addEventListener("click", () => { step = 0; render(); });
       render();
       return;
