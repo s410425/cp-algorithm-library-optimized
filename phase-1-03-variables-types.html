@@ -1,2 +1,122 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="變數、資料型態、常數獨立互動教學"><title>變數、資料型態、常數｜C++ 基礎語法</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><script src="lesson.js" defer></script></head><body><a class="skip-link" href="#main">跳到主要內容</a><header class="topbar"><a class="brand" href="index.html">CP Algorithm Library</a><span class="eyebrow">第一階段 · 03</span></header><div class="layout"><aside class="sidebar"><p class="sidebar-label">C++ 基礎語法</p><nav><a href="phase-1.html">第一階段｜C++ 基礎語法</a><a href="phase-2.html">第二階段｜STL 標準函式庫</a><a href="phase-3.html">第三階段｜基礎演算法</a><a href="phase-4.html">第四階段｜資料結構與圖論</a><a href="phase-5.html">第五階段｜動態規劃</a><a href="phase-6.html">第六階段｜進階競程</a></nav><a class="back-link" href="phase-1.html">← 回到本階段</a></aside><main id="main" class="content"><article class="section-card lesson topic-page"><p class="eyebrow">第一階段 / 小節 03</p><h1>變數、資料型態、常數</h1><p class="lead">變數、資料型態、常數 是 C++ 基礎語法 中的重要知識點。這一頁會先說明概念與用途，再用完整視覺動畫逐步呈現資料的變化。</p><div class="lesson-intro"><div class="info-card"><h3>介紹</h3><p>變數、資料型態、常數 是 C++ 基礎語法 中的重要知識點。這一頁會先說明概念與用途，再用完整視覺動畫逐步呈現資料的變化。</p></div><div class="info-card"><h3>用途</h3><p>在競賽中，變數、資料型態、常數 常用於整理資料、表示狀態、處理查詢或降低演算法複雜度。重點是看懂每一步資料為什麼改變。</p></div></div><section class="rich-demo" data-rich-demo data-rich-mode="array" data-rich-title="變數、資料型態、常數" data-rich-steps="4" data-rich-captions="讀取資料|放入結構|執行核心步驟|更新結果|完成流程"><div class="rich-header"><span>互動演示：變數、資料型態、常數</span><span class="rich-progress" data-rich-progress></span></div><div class="rich-stage rich-array"><div class="rich-item">資料 1</div><div class="rich-item">資料 2</div><div class="rich-item">資料 3</div><div class="rich-item">處理</div><div class="rich-item">結果</div></div><p class="rich-caption" data-rich-caption></p><p class="rich-detail" data-rich-detail></p><div class="rich-controls"><button type="button" data-rich-action="prev">上一步</button><button type="button" data-rich-action="next">下一步</button><button type="button" data-rich-action="reset">從頭播放</button></div></section><h2>動畫閱讀方式</h2><ol><li>先看所有節點、資料格或流程元件的初始位置。</li><li>按下一步，觀察目前高亮的元素如何影響下一個狀態。</li><li>重複播放並注意資料的順序、連線與狀態變化。</li></ol><div class="callout"><strong>學習重點：</strong>不要只記住名稱，請用動畫追蹤資料從哪裡來、經過什麼操作、最後如何得到結果。</div><div class="topic-navigation"><a class="button secondary" href="phase-1-02-input-output.html">← 上一節</a><a class="button primary" href="phase-1-04-operators.html">下一節 →</a></div></article></main></div></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="變數、資料型態、常數獨立互動教學">
+  <title>變數、資料型態、常數｜C++ 基礎語法</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="lesson.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="topbar">
+    <a class="brand" href="index.html">CP Algorithm Library</a>
+    <span class="eyebrow">第一階段 · 03</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="sidebar-label">C++ 基礎語法</p>
+      <nav>
+        <a href="phase-1.html">第一階段｜C++ 基礎語法</a>
+        <a href="phase-2.html">第二階段｜STL 標準函式庫</a>
+        <a href="phase-3.html">第三階段｜基礎演算法</a>
+        <a href="phase-4.html">第四階段｜資料結構與圖論</a>
+        <a href="phase-5.html">第五階段｜動態規劃</a>
+        <a href="phase-6.html">第六階段｜進階競程</a>
+      </nav>
+      <a class="back-link" href="phase-1.html">← 回到本階段</a>
+    </aside>
+
+    <main id="main" class="content">
+      <article class="section-card lesson topic-page">
+        <p class="eyebrow">第一階段 / 小節 03</p>
+        <h1>變數、資料型態、常數</h1>
+        <p class="lead">變數是程式用來保存資料的命名空間；資料型態決定資料如何被解讀，而 const 則能把資料鎖成唯讀。本頁會把「宣告、配置、寫入、修改」完整畫出來。</p>
+
+        <div class="lesson-intro">
+          <div class="info-card">
+            <h3>介紹</h3>
+            <p>宣告 <code>int score = 80;</code> 時，C++ 會建立一個叫做 score 的變數，依照 int 的規則保存整數 80。不同型態有不同的表示方式與通常使用的記憶體大小。</p>
+          </div>
+          <div class="info-card">
+            <h3>用途</h3>
+            <p>競賽程式會用變數保存分數、計數器、座標與答案；用 const 固定不應被改動的上限、模數或方向，讓程式更安全也更容易閱讀。</p>
+          </div>
+        </div>
+
+        <section class="rich-demo variable-demo" data-rich-demo data-rich-mode="variables" data-rich-title="變數、資料型態、常數">
+          <div class="rich-header">
+            <span>互動演示：資料如何進入記憶體</span>
+            <span class="rich-progress" data-rich-progress></span>
+          </div>
+
+          <div class="variable-stage" aria-label="變數宣告與記憶體變化動畫">
+            <div class="variable-code-panel">
+              <div class="variable-panel-label"><span>程式碼</span><span class="variable-file">main.cpp</span></div>
+              <div class="variable-code-line" data-variable-line="score"><span class="variable-line-number">01</span><code><span class="code-type">int</span> score = <span class="code-number">80</span>;</code></div>
+              <div class="variable-code-line" data-variable-line="rate"><span class="variable-line-number">02</span><code><span class="code-type">double</span> rate = <span class="code-number">0.75</span>;</code></div>
+              <div class="variable-code-line" data-variable-line="MAX"><span class="variable-line-number">03</span><code><span class="code-keyword">const</span> <span class="code-type">int</span> MAX = <span class="code-number">100</span>;</code></div>
+            </div>
+
+            <div class="variable-memory-panel">
+              <div class="variable-panel-label"><span>記憶體中的變數</span><span class="variable-stack">STACK</span></div>
+              <div class="variable-memory-grid">
+                <div class="variable-memory-card" data-variable-card="score" data-variable-default="80">
+                  <div class="variable-card-top"><span class="variable-type int-type">int</span><span>4 bytes</span></div>
+                  <div class="variable-card-name">score</div>
+                  <div class="variable-card-value" data-variable-value>—</div>
+                  <div class="variable-card-note">可讀寫</div>
+                </div>
+                <div class="variable-memory-card" data-variable-card="rate" data-variable-default="0.75">
+                  <div class="variable-card-top"><span class="variable-type double-type">double</span><span>8 bytes</span></div>
+                  <div class="variable-card-name">rate</div>
+                  <div class="variable-card-value" data-variable-value>—</div>
+                  <div class="variable-card-note">可讀寫</div>
+                </div>
+                <div class="variable-memory-card" data-variable-card="MAX" data-variable-default="100">
+                  <div class="variable-card-top"><span class="variable-type const-type">const int</span><span>4 bytes</span></div>
+                  <div class="variable-card-name">MAX</div>
+                  <div class="variable-card-value" data-variable-value>—</div>
+                  <div class="variable-card-note">🔒 唯讀</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="rich-caption" data-rich-caption></p>
+          <p class="rich-detail" data-rich-detail></p>
+          <div class="rich-controls">
+            <button type="button" data-rich-action="prev">上一步</button>
+            <button type="button" data-rich-action="next">下一步</button>
+            <button type="button" data-rich-action="reset">從頭播放</button>
+          </div>
+        </section>
+
+        <h2>動畫閱讀方式</h2>
+        <ol>
+          <li>先觀察左側程式碼亮起哪一行，再看右側哪一格記憶體被建立。</li>
+          <li>注意 <code>int</code>、<code>double</code> 與 <code>const</code> 標籤的差異，以及數值如何被寫入。</li>
+          <li>最後回到第 5 步，觀察一般變數可以更新，而常數 MAX 會保持鎖定。</li>
+        </ol>
+
+        <div class="topic-grid variable-facts">
+          <article><h3>變數</h3><p>可以在程式執行期間被重新指定，例如 <code>score = 95;</code>。</p></article>
+          <article><h3>資料型態</h3><p><code>int</code> 適合整數，<code>double</code> 適合需要小數的數值。</p></article>
+          <article><h3>常數</h3><p>加上 <code>const</code> 後不能重新指定，適合固定規則與上限。</p></article>
+        </div>
+
+        <div class="callout"><strong>學習重點：</strong>看到一行宣告時，請同時問自己三件事：名稱是什麼？型態如何解讀？這個值之後能不能被修改？</div>
+
+        <div class="topic-navigation">
+          <a class="button secondary" href="phase-1-02-input-output.html">← 上一節</a>
+          <a class="button primary" href="phase-1-04-operators.html">下一節 →</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
 
