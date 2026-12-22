@@ -35,6 +35,51 @@
 })();
 
 (() => {
+  const demo = document.querySelector("[data-demo=segment-tree]");
+  if (!demo) return;
+  const states = [
+    { caption: "原始陣列與完整區間", detail: "每個葉節點代表一個元素，根節點代表整個 [0, 7] 區間。", active: ["n0"], cells: [0,1,2,3,4,5,6,7] },
+    { caption: "建立葉節點", detail: "先把陣列的 8 個元素放到樹的最底層。", active: ["n7","n8","n9","n10","n11","n12","n13","n14"], cells: [0,1,2,3,4,5,6,7] },
+    { caption: "合併相鄰區間", detail: "把 [0,1]、[2,3]、[4,5]、[6,7] 各自合併成父節點。", active: ["n3","n4","n5","n6"], cells: [0,1,2,3,4,5,6,7] },
+    { caption: "完成建樹", detail: "再向上合併，根節點保存整段區間的總和。", active: ["n0","n1","n2","n3","n4","n5","n6"], cells: [0,1,2,3,4,5,6,7] },
+    { caption: "查詢區間 [2, 5]", detail: "查詢只需要走訪能完整覆蓋 [2,5] 的節點，不必逐一掃描所有元素。", query: ["n4","n5"], cells: [2,3,4,5] },
+    { caption: "合併查詢結果", detail: "[2,3] 的總和 12 加上 [4,5] 的總和 20，得到答案 32。", query: ["n4","n5"], cells: [2,3,4,5] },
+    { caption: "更新 index 3", detail: "把 a[3] 從 7 改成 10，先更新葉節點，再沿著根路徑往上重算。", updated: ["n10"], cells: [3] },
+    { caption: "更新路徑完成", detail: "只有 [2,3]、[0,3] 與 [0,7] 受到影響，其他區間可以保留原值。", updated: ["n0","n1","n4","n10"], cells: [3] }
+  ];
+  const nodes = [...demo.querySelectorAll("[data-tree-node]")];
+  const edges = [...demo.querySelectorAll("[data-tree-edge]")];
+  const cells = [...demo.querySelectorAll("[data-segment-cell]")];
+  const caption = demo.querySelector("[data-demo-caption]");
+  const detail = demo.querySelector("[data-demo-detail]");
+  const progress = demo.querySelector("[data-demo-progress]");
+  let step = 0;
+  const render = () => {
+    const state = states[step];
+    nodes.forEach(node => {
+      const id = node.dataset.treeNode;
+      node.classList.toggle("is-active", state.active?.includes(id));
+      node.classList.toggle("is-query", state.query?.includes(id));
+      node.classList.toggle("is-updated", state.updated?.includes(id));
+    });
+    edges.forEach(edge => edge.classList.toggle("is-active", state.active?.includes(edge.dataset.treeEdge)));
+    cells.forEach(cell => {
+      const index = Number(cell.dataset.segmentCell);
+      cell.classList.toggle("is-active", state.cells?.includes(index) && !state.query && !state.updated);
+      cell.classList.toggle("is-query", state.cells?.includes(index) && Boolean(state.query));
+      cell.classList.toggle("is-updated", state.cells?.includes(index) && Boolean(state.updated));
+    });
+    caption.textContent = state.caption;
+    detail.textContent = state.detail;
+    progress.textContent = "步驟 " + (step + 1) + " / " + states.length;
+  };
+  demo.querySelector("[data-demo-action=prev]").addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
+  demo.querySelector("[data-demo-action=next]").addEventListener("click", () => { step = Math.min(states.length - 1, step + 1); render(); });
+  demo.querySelector("[data-demo-action=reset]").addEventListener("click", () => { step = 0; render(); });
+  render();
+})();
+
+(() => {
   const captions = {
     structure: ["程式原始碼", "載入標頭檔", "進入 main()", "執行指令", "產生輸出"],
     io: ["資料在輸入端", "cin 讀取", "資料放入變數", "程式處理", "cout 輸出"],
