@@ -403,11 +403,88 @@ const topicAnimations = {
   "phase-6-07-advanced-graph.html": scene("graph", { mode: "advanced", nodes: ["S", "A", "B", "C", "D", "T"], edges: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [4, 5], [2, 5]], visitedStates: [[0], [0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5]], edgeStates: [[0], [0, 1], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5]] })
 };
 
+const codeExamples = {
+  "phase-1-01-program-structure.html": { lines: ["#include <iostream>", "using namespace std;", "int main() {", "  cout << \"Hello\";", "}" ] },
+  "phase-1-02-input-output.html": { lines: ["int x, y;", "cin >> x >> y;", "int sum = x + y;", "cout << sum;", "return 0;" ] },
+  "phase-1-03-variables-types.html": { lines: ["int score = 80;", "double rate = 0.75;", "const int MAX = 100;", "score = 95;", "cout << score;" ], active: [0, 0, 1, 2, 3, 4] },
+  "phase-1-04-operators.html": { lines: ["int a = 17, b = 5;", "int quotient = a / b;", "int remainder = a % b;", "bool ok = quotient > remainder;", "cout << quotient << remainder;" ] },
+  "phase-1-05-conditions.html": { lines: ["int score = 72;", "if (score >= 60) {", "  cout << \"pass\";", "} else {", "  cout << \"fail\";" ] },
+  "phase-1-06-loops.html": { lines: ["int sum = 0;", "for (int i = 0; i < 5; i++) {", "  sum += a[i];", "}", "cout << sum;" ] },
+  "phase-1-07-nested-loops.html": { lines: ["for (int r = 0; r < 3; r++) {", "  for (int c = 0; c < 4; c++) {", "    grid[r][c] = r * 4 + c;", "  }", "}" ] },
+  "phase-1-08-functions.html": { lines: ["int add(int a, int b) {", "  int result = a + b;", "  return result;", "}", "cout << add(3, 4);" ] },
+  "phase-1-09-one-dimensional-array.html": { lines: ["int a[] = {4, 7, 2, 9, 5};", "int best = a[0];", "for (int x : a) {", "  best = max(best, x);", "}" ] },
+  "phase-1-10-two-dimensional-array.html": { lines: ["for (int r = 0; r < R; r++) {", "  for (int c = 0; c < C; c++) {", "    cin >> grid[r][c];", "  }", "}" ] },
+  "phase-1-11-strings.html": { lines: ["string s = \"CODE\";", "for (int i = 0; i < s.size(); i++) {", "  char ch = s[i];", "  cout << ch;", "}" ] },
+  "phase-1-12-pointers-references-recursion.html": { lines: ["int f(int n) {", "  if (n == 0) return 0;", "  int smaller = f(n - 1);", "  return smaller + 1;", "}" ] },
+  "phase-2-01-pair-vector.html": { lines: ["vector<pair<int,int>> a;", "a.push_back({1, 4});", "a.push_back({2, 7});", "sort(a.begin(), a.end());", "cout << a[0].first;" ] },
+  "phase-2-02-stack-queue-deque.html": { lines: ["stack<int> st;", "queue<int> qu;", "deque<int> dq;", "st.push(2); qu.push(2); dq.push_back(2);", "st.pop(); qu.pop(); dq.pop_front();" ] },
+  "phase-2-03-map-set.html": { lines: ["map<int, char> mp;", "mp[2] = 'B';", "mp[1] = 'A';", "set<int> s = {5, 8};", "cout << mp.begin()->second;" ] },
+  "phase-2-04-unordered-containers.html": { lines: ["unordered_map<string,int> count;", "count[\"apple\"]++;", "count[\"banana\"]++;", "unordered_set<string> seen;", "seen.insert(\"apple\");" ] },
+  "phase-2-05-sort-reverse.html": { lines: ["vector<int> a = {4, 1, 3, 2};", "sort(a.begin(), a.end());", "// a = {1, 2, 3, 4}", "reverse(a.begin(), a.end());", "// a = {4, 3, 2, 1}" ] },
+  "phase-2-06-bounds.html": { lines: ["vector<int> a = {1, 2, 2, 2, 5, 8};", "int target = 2;", "auto L = lower_bound(a.begin(), a.end(), target);", "auto R = upper_bound(a.begin(), a.end(), target);", "cout << R - L;" ] },
+  "phase-2-07-priority-queue.html": { lines: ["priority_queue<int> pq;", "pq.push(6);", "pq.push(9);", "pq.push(7);", "cout << pq.top();" ] },
+  "phase-3-01-brute-force.html": { lines: ["for (int mask = 0; mask < (1 << n); mask++) {", "  choose(mask);", "  if (valid()) {", "    answer = max(answer, score());", "  }", "}" ] },
+  "phase-3-02-simulation.html": { lines: ["int position = 0;", "for (Event e : events) {", "  if (e.type == RIGHT) position++;", "  else position--;", "}" ] },
+  "phase-3-03-sorting-algorithms.html": { lines: ["for (int i = 0; i < n; i++) {", "  for (int j = 0; j + 1 < n - i; j++) {", "    if (a[j] > a[j + 1])", "      swap(a[j], a[j + 1]);", "  }" ] },
+  "phase-3-04-prefix-sum.html": { lines: ["prefix[0] = 0;", "for (int i = 0; i < n; i++) {", "  prefix[i + 1] = prefix[i] + a[i];", "}", "rangeSum = prefix[r + 1] - prefix[l];" ] },
+  "phase-3-05-difference-array.html": { lines: ["diff[l] += value;", "diff[r + 1] -= value;", "for (int i = 1; i < n; i++)", "  diff[i] += diff[i - 1];", "a[i] += diff[i];" ] },
+  "phase-3-06-binary-search.html": { lines: ["int L = 0, R = n - 1;", "while (L <= R) {", "  int M = (L + R) / 2;", "  if (a[M] < target) L = M + 1;", "  else R = M - 1;" ] },
+  "phase-3-07-greedy.html": { lines: ["sort(intervals.begin(), intervals.end(), byEnd);", "int lastEnd = -1;", "for (auto [l, r] : intervals) {", "  if (l >= lastEnd) { answer++; lastEnd = r; }", "}" ] },
+  "phase-3-08-two-pointers.html": { lines: ["int left = 0, right = n - 1;", "while (left < right) {", "  int sum = a[left] + a[right];", "  if (sum < 10) left++;", "  else if (sum > 10) right--;" ] },
+  "phase-4-01-bfs-dfs.html": { lines: ["queue<int> q; q.push(start);", "visited[start] = true;", "while (!q.empty()) {", "  int u = q.front(); q.pop();", "  for (int v : graph[u]) if (!visited[v]) { visited[v] = true; q.push(v); }" ] },
+  "phase-4-02-dsu.html": { lines: ["int find(int x) {", "  return parent[x] == x ? x : parent[x] = find(parent[x]);", "}", "void unite(int a, int b) {", "  parent[find(a)] = find(b);" ] },
+  "phase-4-03-bit.html": { lines: ["void add(int i, int value) {", "  for (; i <= n; i += i & -i) bit[i] += value;", "}", "int sum(int i) {", "  int ans = 0; for (; i > 0; i -= i & -i) ans += bit[i]; return ans;" ] },
+  "phase-4-04-segment-tree.html": { lines: ["void build(int p, int l, int r) {", "  if (l == r) tree[p] = a[l];", "  else {", "    build(p*2, l, mid); build(p*2+1, mid+1, r);", "    tree[p] = tree[p*2] + tree[p*2+1];" ] },
+  "phase-4-05-lazy-propagation.html": { lines: ["void apply(int p, int len, int value) {", "  tree[p] += len * value;", "  lazy[p] += value;", "}", "void push(int p) { /* 傳給左右子節點 */ }" ] },
+  "phase-4-06-dijkstra.html": { lines: ["dist[start] = 0; pq.push({0, start});", "while (!pq.empty()) {", "  auto [d, u] = pq.top(); pq.pop();", "  for (auto [v, w] : graph[u])", "    if (dist[v] > d + w) dist[v] = d + w;" ] },
+  "phase-4-07-bellman-ford.html": { lines: ["dist[start] = 0;", "for (int round = 1; round < V; round++)", "  for (Edge e : edges)", "    dist[e.to] = min(dist[e.to], dist[e.from] + e.w);", "// 再掃一次可檢查負環" ] },
+  "phase-4-08-floyd.html": { lines: ["for (int k = 0; k < n; k++)", "  for (int i = 0; i < n; i++)", "    for (int j = 0; j < n; j++)", "      dist[i][j] = min(dist[i][j],", "        dist[i][k] + dist[k][j]);" ] },
+  "phase-4-09-mst.html": { lines: ["sort(edges.begin(), edges.end(), byWeight);", "for (Edge e : edges) {", "  if (find(e.u) == find(e.v)) continue;", "  unite(e.u, e.v);", "  answer += e.weight;" ] },
+  "phase-5-01-one-dimensional-dp.html": { lines: ["dp[0] = 1; dp[1] = 1;", "for (int i = 2; i <= n; i++) {", "  dp[i] = dp[i - 1] + dp[i - 2];", "}", "cout << dp[n];" ] },
+  "phase-5-02-two-dimensional-dp.html": { lines: ["dp[0][0] = 1;", "for (int r = 0; r < R; r++)", "  for (int c = 0; c < C; c++)", "    dp[r][c] += dp[r - 1][c];", "    dp[r][c] += dp[r][c - 1];" ] },
+  "phase-5-03-knapsack-dp.html": { lines: ["vector<int> dp(capacity + 1);", "for (Item item : items)", "  for (int c = capacity; c >= item.weight; c--)", "    dp[c] = max(dp[c], dp[c - item.weight] + item.value);", "cout << dp[capacity];" ] },
+  "phase-5-04-lcs-lis.html": { lines: ["for (int i = 1; i <= n; i++)", "  for (int j = 1; j <= m; j++)", "    if (a[i] == b[j]) dp[i][j] = dp[i-1][j-1] + 1;", "    else dp[i][j] = max(dp[i-1][j], dp[i][j-1]);", "answer = dp[n][m];" ] },
+  "phase-5-05-interval-dp.html": { lines: ["for (int len = 2; len <= n; len++)", "  for (int l = 0; l + len <= n; l++) {", "    int r = l + len;", "    for (int k = l + 1; k < r; k++)", "      dp[l][r] = min(dp[l][r], dp[l][k] + dp[k][r] + cost);" ] },
+  "phase-5-06-tree-dp.html": { lines: ["void dfs(int u, int parent) {", "  dp[u][0] = 0; dp[u][1] = value[u];", "  for (int v : tree[u]) if (v != parent) {", "    dfs(v, u);", "    dp[u][1] += dp[v][0]; dp[u][0] += max(dp[v][0], dp[v][1]);" ] },
+  "phase-5-07-bitmask-dp.html": { lines: ["dp[0] = 0;", "for (int mask = 0; mask < (1 << n); mask++)", "  for (int bit = 0; bit < n; bit++)", "    if (!(mask & (1 << bit)))", "      dp[mask | (1 << bit)] = min(dp[mask | (1 << bit)], dp[mask] + cost[bit]);" ] },
+  "phase-5-08-digit-dp.html": { lines: ["long long solve(string s) {", "  memset(dp, -1, sizeof(dp));", "  return dfs(0, 0, true, false);", "}", "// pos、sum、tight、started 組成狀態" ] },
+  "phase-6-01-number-theory.html": { lines: ["int gcd(int a, int b) {", "  while (b != 0) {", "    int r = a % b; a = b; b = r;", "  }", "  return a;" ] },
+  "phase-6-02-string-algorithms.html": { lines: ["vector<int> pi(m);", "for (int i = 1; i < m; i++) {", "  while (j > 0 && p[i] != p[j]) j = pi[j - 1];", "  if (p[i] == p[j]) j++;", "  pi[i] = j;" ] },
+  "phase-6-03-advanced-segment-tree.html": { lines: ["Node merge(Node left, Node right) {", "  Node result;", "  result.max1 = max(left.max1, right.max1);", "  result.max2 = max(second candidates);", "  return result;" ] },
+  "phase-6-04-divide-conquer-optimization.html": { lines: ["solve(left, right, optL, optR) {", "  int mid = (left + right) / 2;", "  for (int k = optL; k <= optR; k++)", "    best = min(best, dp[k] + cost(k, mid));", "  solve(left, mid - 1, optL, bestK);" ] },
+  "phase-6-05-network-flow.html": { lines: ["while (findAugmentingPath()) {", "  int add = INF;", "  for (Edge e : path) add = min(add, e.cap);", "  for (Edge e : path) e.cap -= add;", "  maxFlow += add;" ] },
+  "phase-6-06-scc.html": { lines: ["void dfs1(int u) {", "  visited[u] = true;", "  for (int v : graph[u]) if (!visited[v]) dfs1(v);", "  order.push_back(u);", "}", "// 反轉邊後依 order 找分量" ] },
+  "phase-6-07-advanced-graph.html": { lines: ["buildGraph();", "compressOrLayerGraph();", "for (int u : topologicalOrder)", "  for (Edge e : graph[u])", "    dp[e.to] = max(dp[e.to], dp[u] + e.score);" ] }
+};
+
 const topicElement = (tag, className, text = "") => {
   const element = document.createElement(tag);
   if (className) element.className = className;
   if (text !== "") element.textContent = text;
   return element;
+};
+
+const attachTopicCode = (demo, file) => {
+  const config = codeExamples[file];
+  if (!config) return () => {};
+  const panel = topicElement("section", "topic-code-example");
+  panel.setAttribute("aria-label", "與動畫同步的 C++ 範例程式碼");
+  const header = topicElement("div", "topic-code-header");
+  header.append(topicElement("strong", "", "同步程式碼"), topicElement("span", "", "C++"));
+  const codeLines = topicElement("div", "topic-code-lines");
+  const lines = config.lines.map((text, index) => {
+    const line = topicElement("div", "topic-code-line");
+    line.append(topicElement("span", "topic-code-number", String(index + 1).padStart(2, "0")));
+    line.append(topicElement("code", "", text));
+    codeLines.append(line);
+    return line;
+  });
+  panel.append(header, codeLines);
+  demo.append(panel);
+  return (step) => {
+    const activeIndex = config.active?.[Math.min(step, config.active.length - 1)] ?? Math.min(step, lines.length - 1);
+    lines.forEach((line, index) => line.classList.toggle("is-current", index === activeIndex));
+  };
 };
 
 const topicSvg = (tag, attrs = {}) => {
@@ -825,6 +902,7 @@ const buildTopicStage = (stage, config) => {
       const caption = demo.querySelector("[data-rich-caption]");
       const detail = demo.querySelector("[data-rich-detail]");
       const progress = demo.querySelector("[data-rich-progress]");
+      const codeRender = attachTopicCode(demo, getTopicFile());
       let step = 0;
       const render = () => {
         const state = states[step];
@@ -842,6 +920,7 @@ const buildTopicStage = (stage, config) => {
         caption.textContent = state.caption;
         detail.textContent = state.detail;
         progress.textContent = "步驟 " + (step + 1) + " / " + states.length;
+        codeRender(step);
       };
       demo.querySelector("[data-rich-action=prev]")?.addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
       demo.querySelector("[data-rich-action=next]")?.addEventListener("click", () => { step = Math.min(states.length - 1, step + 1); render(); });
@@ -858,6 +937,7 @@ const buildTopicStage = (stage, config) => {
       const details = getTopicDetails();
       const total = 4;
       const renderStage = buildTopicStage(stage, animation);
+      const codeRender = attachTopicCode(demo, getTopicFile());
       let step = 0;
       const render = () => {
         renderStage(step);
@@ -865,6 +945,7 @@ const buildTopicStage = (stage, config) => {
         caption.textContent = message;
         detail.textContent = step === total && details?.focus ? details.focus : `觀察畫面中的資料變化：${message}`;
         progress.textContent = `步驟 ${step + 1} / ${total + 1}`;
+        codeRender(step);
       };
       demo.querySelector("[data-rich-action=prev]")?.addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
       demo.querySelector("[data-rich-action=next]")?.addEventListener("click", () => { step = Math.min(total, step + 1); render(); });
@@ -915,6 +996,7 @@ const buildTopicStage = (stage, config) => {
   const caption = demo.querySelector("[data-demo-caption]");
   const detail = demo.querySelector("[data-demo-detail]");
   const progress = demo.querySelector("[data-demo-progress]");
+  const codeRender = attachTopicCode(demo, getTopicFile());
   let step = 0;
   const render = () => {
     const state = states[step];
@@ -934,6 +1016,7 @@ const buildTopicStage = (stage, config) => {
     caption.textContent = state.caption;
     detail.textContent = state.detail;
     progress.textContent = "步驟 " + (step + 1) + " / " + states.length;
+    codeRender(step);
   };
   demo.querySelector("[data-demo-action=prev]").addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
   demo.querySelector("[data-demo-action=next]").addEventListener("click", () => { step = Math.min(states.length - 1, step + 1); render(); });
