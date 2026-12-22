@@ -178,4 +178,5 @@ footer p { font-size: .85rem; }
 .demo-controls button:hover { color: #17201b; background: var(--accent-strong); }
 .tree-node-demo .node-value { fill: var(--accent-strong); font-size: 11px; }
 .tree-node-demo.is-active .node-value, .tree-node-demo.is-query .node-value, .tree-node-demo.is-updated .node-value { fill: #17201b; }
+.segment-svg { min-width: 0; width: 100%; height: auto; }
 
