@@ -35,6 +35,31 @@
 })();
 
 (() => {
+  document.querySelectorAll("[data-rich-demo]").forEach((demo) => {
+    const items = [...demo.querySelectorAll(".rich-item, .rich-node")];
+    const edges = [...demo.querySelectorAll(".rich-edge")];
+    const total = Math.max(1, Number(demo.dataset.richSteps || 5));
+    const captions = (demo.dataset.richCaptions || "開始|讀取資料|執行核心步驟|更新狀態|完成").split("|");
+    const caption = demo.querySelector("[data-rich-caption]");
+    const detail = demo.querySelector("[data-rich-detail]");
+    const progress = demo.querySelector("[data-rich-progress]");
+    let step = 0;
+    const render = () => {
+      items.forEach((item, index) => item.classList.toggle("is-active", index < step));
+      edges.forEach((edge, index) => edge.classList.toggle("is-active", index < step));
+      if (demo.dataset.richMode === "sort" && step > 1) [...demo.querySelectorAll(".rich-bar")].sort((a, b) => Number(a.dataset.value) - Number(b.dataset.value)).forEach((bar, index) => { bar.style.order = index; });
+      caption.textContent = captions[step] || ("步驟 " + step);
+      detail.textContent = "目前正在觀察「" + (demo.dataset.richTitle || "這個知識點") + "」的第 " + (step + 1) + " 個狀態變化。";
+      progress.textContent = "步驟 " + (step + 1) + " / " + (total + 1);
+    };
+    demo.querySelector("[data-rich-action=prev]")?.addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
+    demo.querySelector("[data-rich-action=next]")?.addEventListener("click", () => { step = Math.min(total, step + 1); render(); });
+    demo.querySelector("[data-rich-action=reset]")?.addEventListener("click", () => { step = 0; render(); });
+    render();
+  });
+})();
+
+(() => {
   const demo = document.querySelector("[data-demo=segment-tree]");
   if (!demo) return;
   const states = [
