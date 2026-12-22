@@ -176,4 +176,6 @@ footer p { font-size: .85rem; }
 .demo-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1rem; }
 .demo-controls button { padding: .6rem .9rem; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border); border-radius: .5rem; cursor: pointer; }
 .demo-controls button:hover { color: #17201b; background: var(--accent-strong); }
+.tree-node-demo .node-value { fill: var(--accent-strong); font-size: 11px; }
+.tree-node-demo.is-active .node-value, .tree-node-demo.is-query .node-value, .tree-node-demo.is-updated .node-value { fill: #17201b; }
 
