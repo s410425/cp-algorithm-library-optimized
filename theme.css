@@ -13,4 +13,5 @@ body { background: #151719; }
 .topbar { background: rgb(21 23 25 / 94%); }
 .hero { background: radial-gradient(circle at 85% 15%, rgb(114 201 160 / 15%), transparent 32%), var(--surface); }
 .simulation, .mini-sim { background: #111416; }
+.demo-controls button, .rich-controls button, .mini-controls button, .sim-controls button { border-radius: .7rem; }
 
