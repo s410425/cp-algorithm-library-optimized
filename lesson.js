@@ -36,6 +36,44 @@
 
 (() => {
   document.querySelectorAll("[data-rich-demo]").forEach((demo) => {
+    if (demo.dataset.richMode === "variables") {
+      const states = [
+        { caption: "先看三個空的儲存格", detail: "程式還沒有宣告資料；接下來會依序建立整數、小數與唯讀常數。", active: [] },
+        { caption: "int 宣告 score = 80", detail: "int 表示整數。宣告 score 後，記憶體建立一格 4 bytes 的儲存空間，並寫入 80。", active: ["score"], code: ["score"] },
+        { caption: "double 宣告 rate = 0.75", detail: "double 用來保存小數。rate 會建立 8 bytes 的儲存空間，並保存 0.75。", active: ["score", "rate"], code: ["score", "rate"] },
+        { caption: "const 鎖定 MAX = 100", detail: "const 讓 MAX 成為唯讀常數；它可以被讀取，但建立後不能再指定新的值。", active: ["score", "rate", "MAX"], locked: ["MAX"], code: ["score", "rate", "MAX"] },
+        { caption: "修改可變的 score", detail: "score 是一般變數，可以從 80 更新成 95；亮色變更標記代表這次寫入。", active: ["score", "rate", "MAX"], changed: ["score"], locked: ["MAX"], code: ["score"] },
+        { caption: "比較型態、大小與可修改性", detail: "int、double 決定資料如何解讀與通常需要的空間；const 決定資料是否允許被改寫。", active: ["score", "rate", "MAX"], locked: ["MAX"], code: ["score", "rate", "MAX"] }
+      ];
+      const cards = [...demo.querySelectorAll("[data-variable-card]")];
+      const lines = [...demo.querySelectorAll("[data-variable-line]")];
+      const caption = demo.querySelector("[data-rich-caption]");
+      const detail = demo.querySelector("[data-rich-detail]");
+      const progress = demo.querySelector("[data-rich-progress]");
+      let step = 0;
+      const render = () => {
+        const state = states[step];
+        cards.forEach((card) => {
+          const id = card.dataset.variableCard;
+          const value = card.querySelector("[data-variable-value]");
+          const isActive = state.active?.includes(id);
+          card.classList.toggle("is-active", isActive);
+          card.classList.toggle("is-changed", state.changed?.includes(id));
+          card.classList.toggle("is-locked", state.locked?.includes(id));
+          if (value) value.textContent = isActive ? (id === "score" && step >= 4 ? "95" : card.dataset.variableDefault) : "—";
+        });
+        lines.forEach((line) => line.classList.toggle("is-active", state.code?.includes(line.dataset.variableLine)));
+        demo.dataset.variableStep = step;
+        caption.textContent = state.caption;
+        detail.textContent = state.detail;
+        progress.textContent = "步驟 " + (step + 1) + " / " + states.length;
+      };
+      demo.querySelector("[data-rich-action=prev]")?.addEventListener("click", () => { step = Math.max(0, step - 1); render(); });
+      demo.querySelector("[data-rich-action=next]")?.addEventListener("click", () => { step = Math.min(states.length - 1, step + 1); render(); });
+      demo.querySelector("[data-rich-action=reset]")?.addEventListener("click", () => { step = 0; render(); });
+      render();
+      return;
+    }
     const items = [...demo.querySelectorAll(".rich-item, .rich-node")];
     const edges = [...demo.querySelectorAll(".rich-edge")];
     const total = Math.max(1, Number(demo.dataset.richSteps || 5));
